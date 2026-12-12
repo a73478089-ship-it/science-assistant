@@ -57,7 +57,6 @@ with t3:
                 st.rerun()
             else:
                 st.error("Ключ неверный или оплата ещё не прошла.")
-   
                 a = .5*pn[0]*pn[1]; out("Треугольник", f"{pn[0]}, {pn[1]}", "0.5·a·h", a); ss.hist.insert(0, f"Треугольник={a}")
             elif "куб" in pt and pn and pn[0] > 0:
                 a = pn[0]**3; out("Куб", f"{pn[0]}", "a³", a); ss.hist.insert(0, f"Куб={a}")
