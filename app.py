@@ -57,14 +57,3 @@ with t3:
                 st.rerun()
             else:
                 st.error("Ключ неверный или оплата ещё не прошла.")
-                a = .5*pn[0]*pn[1]; out("Треугольник", f"{pn[0]}, {pn[1]}", "0.5·a·h", a); ss.hist.insert(0, f"Треугольник={a}")
-            elif "куб" in pt and pn and pn[0] > 0:
-                a = pn[0]**3; out("Куб", f"{pn[0]}", "a³", a); ss.hist.insert(0, f"Куб={a}")
-            elif ("гипотенуз" in pt or "пифагор" in pt) and len(pn) > 1 and pn[0] > 0 and pn[1] > 0:
-                a = math.hypot(pn[0], pn[1]); out("Гипотенуза", f"{pn[0]}, {pn[1]}", "√(a²+b²)", f"{a:.4f}"); ss.hist.insert(0, f"Гипотенуза={a:.4f}")
-            elif "км/ч" in pt and pn:
-                a = pn[0]/3.6; out("км/ч→м/с", f"{pn[0]}", "/3.6", f"{a:.4f} м/с"); ss.hist.insert(0, f"{pn[0]} км/ч={a:.4f} м/с")
-            else: st.info("PLUS: путь, треугольник, куб, гипотенуза, км/ч в м/с.")
-        for h in ss.hist[:5]: st.caption(f"• {h}")
-
-st.download_button("⬇️ Скачать Научного помощника", b"# Scientific Helper", "nauchnyy_pomoshnik.py", "text/x-python")
