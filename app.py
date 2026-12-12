@@ -36,11 +36,27 @@ with t2:
     st.info("Круг: S=πr², C=2πr · Прямоугольник: S=ab, P=2(a+b) · v=S/t · ρ=m/V · 1м=100см")
 
 with t3:
-    pr = {"₽ Рубли": "19 ₽", "$ Доллары": "0.25 $", "₴ Гривны": "10 ₴", "💎 TON": "0.05 TON", "🪙 USDT": "0.25 USDT", "₿ BTC": "0.000003 BTC"}
-    if not ss.plus:
-        c = st.selectbox("Валюта / крипта (локально):", list(pr))
-        if st.button(f"Купить Плюс ({pr[c]})", type="primary"):
-            ss.plus, ss.pay = True, f"{c} ({pr[c]})"; st.rerun()
+    st.subheader("Подписка «Плюс»")
+
+    # Сюда позже подставится ссылка на оплату картой (например, тестовая ссылка Stripe)
+    CHECKOUT_URL = "https://example.com/checkout"
+
+    if ss.plus:
+        st.success("«Плюс» активирован! Все функции открыты.")
+    else:
+        st.info("Сейчас активен обычный режим.")
+        st.link_button("Купить «Плюс»", CHECKOUT_URL)
+
+        st.write("После оплаты введи ключ подтверждения:")
+        pay_key = st.text_input("Ключ оплаты", type="password", key="plus_key_input")
+        valid_keys = st.secrets.get("valid_payment_keys", [])
+
+        if st.button("Проверить оплату"):
+            if pay_key.strip() in valid_keys and pay_key.strip() != "":
+                ss.plus = True
+                st.rerun()
+            else:
+                st.error("Ключ неверный или оплата ещё не прошла.")
     else:
         st.success(f"Плюс активен · {ss.pay}")
         if st.button("Отключить"): ss.plus = False; st.rerun()
