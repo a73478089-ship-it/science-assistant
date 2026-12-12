@@ -57,15 +57,7 @@ with t3:
                 st.rerun()
             else:
                 st.error("Ключ неверный или оплата ещё не прошла.")
-    else:
-        st.success(f"Плюс активен · {ss.pay}")
-        if st.button("Отключить"): ss.plus = False; st.rerun()
-        pq = st.text_input("PLUS:", placeholder="путь 60 и 3, треугольник 8 и 5, куб 4, гипотенуза 3 и 4, 72 км/ч в м/с")
-        if st.button("Посчитать PLUS", type="primary"):
-            pt, pn = pq.strip().lower(), nums(pq)
-            if "путь" in pt and len(pn) > 1 and pn[0] > 0 and pn[1] > 0:
-                a = pn[0]*pn[1]; out("Путь", f"{pn[0]}, {pn[1]}", "v·t", a); ss.hist.insert(0, f"Путь={a}")
-            elif "треугольник" in pt and len(pn) > 1 and pn[0] > 0 and pn[1] > 0:
+   
                 a = .5*pn[0]*pn[1]; out("Треугольник", f"{pn[0]}, {pn[1]}", "0.5·a·h", a); ss.hist.insert(0, f"Треугольник={a}")
             elif "куб" in pt and pn and pn[0] > 0:
                 a = pn[0]**3; out("Куб", f"{pn[0]}", "a³", a); ss.hist.insert(0, f"Куб={a}")
